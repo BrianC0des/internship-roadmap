@@ -18,7 +18,7 @@ export const REQUIREMENTS: Requirement[] = [
     category: 'Core',
     description:
       'Full-stack proficiency in Python or Go on the backend and React with TypeScript on the frontend.',
-    nodeIds: ['go-lang', 'typescript', 'react', 'rest-apis'],
+    nodeIds: ['go-lang', 'python-fastapi', 'typescript', 'react', 'rest-apis'],
   },
   {
     id: 'hennge-linux',
@@ -49,8 +49,8 @@ export const REQUIREMENTS: Requirement[] = [
     company: 'HENNGE',
     title: 'AWS Cloud Fundamentals',
     category: 'Elective (Pick 3)',
-    description: 'Deploying and operating apps using core AWS services (EC2, S3, RDS, IAM, Lambda).',
-    nodeIds: ['aws-cloud'],
+    description: 'Deploying and operating apps using core AWS services (EC2, S3, RDS, IAM, Lambda, DynamoDB).',
+    nodeIds: ['aws-cloud', 'dynamodb-nosql'],
   },
   {
     id: 'hennge-fullstack',
@@ -58,7 +58,7 @@ export const REQUIREMENTS: Requirement[] = [
     title: 'Full-Stack Web Applications',
     category: 'Elective (Pick 3)',
     description: 'End-to-end web apps combining frontend UI, API backend, and persistent database.',
-    nodeIds: ['react', 'rest-apis', 'sql-postgres'],
+    nodeIds: ['react', 'rest-apis', 'sql-postgres', 'dynamodb-nosql', 'python-fastapi'],
   },
   {
     id: 'hennge-distributed',
@@ -100,7 +100,7 @@ export const REQUIREMENTS: Requirement[] = [
     title: 'SQL & RDBMS',
     category: 'Core',
     description: 'Relational schema design, indexing, joins, transactions, and query optimization.',
-    nodeIds: ['sql-postgres'],
+    nodeIds: ['sql-postgres', 'dynamodb-nosql'],
   },
   {
     id: 'mercari-product',

@@ -48,8 +48,10 @@ export interface RoadmapNodeData {
   estimatedHours?: number;
   /** Difficulty tier for beginner-to-advanced progression */
   level?: SkillLevel;
-  /** Concrete Definition-of-Done tasks to complete before moving on */
+  /** Bite-sized broken-down topic concepts to learn step-by-step */
   tasks?: Array<string | NodeTask>;
+  /** Concrete hands-on coding projects and capstones proving mastery */
+  projects?: Array<string | NodeTask>;
   /** Optional manual coordinate override (skips auto-layout for this node) */
   position?: { x: number; y: number };
 }
@@ -135,6 +137,7 @@ export interface PersistedState {
   statuses: Record<string, NodeStatus>;
   notes: Record<string, string>;
   completedTasks: Record<string, number[]>;
+  completedProjects?: Record<string, number[]>;
   collapsedNodeIds: string[];
   projects: ProjectItem[];
   companyUpdates: ScheduleUpdateItem[];

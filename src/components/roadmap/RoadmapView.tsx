@@ -7,7 +7,7 @@ import {
   ReactFlowInstance,
 } from '@xyflow/react';
 import { Maximize2, Search, X } from 'lucide-react';
-import { NodeStatus, RoadmapNodeData, Track } from '../../types/roadmap';
+import { NodeStatus, ProjectItem, RoadmapNodeData, Track } from '../../types/roadmap';
 import { buildRoadmapFlow, RoadmapFlowNode } from '../../utils/layout';
 import { ROADMAP_NODE_TYPES } from './CustomNodes';
 import { NodeContextMenu } from './NodeContextMenu';
@@ -18,12 +18,15 @@ interface RoadmapViewProps {
   statuses: Record<string, NodeStatus>;
   notes: Record<string, string>;
   completedTasks: Record<string, number[]>;
+  completedProjects?: Record<string, number[]>;
+  portfolioProjects?: ProjectItem[];
   collapsedNodeIds: string[];
   selectedNodeId: string | null;
   onSelectNode: (nodeId: string | null) => void;
   onStatusChange: (nodeId: string, status: NodeStatus) => void;
   onNoteChange: (nodeId: string, note: string) => void;
   onToggleTask: (nodeId: string, taskIndex: number) => void;
+  onToggleProject?: (nodeId: string, projectIndex: number) => void;
   onToggleCollapse: (nodeId: string) => void;
 }
 
@@ -38,12 +41,15 @@ export function RoadmapView({
   statuses,
   notes,
   completedTasks,
+  completedProjects = {},
+  portfolioProjects = [],
   collapsedNodeIds,
   selectedNodeId,
   onSelectNode,
   onStatusChange,
   onNoteChange,
   onToggleTask,
+  onToggleProject,
   onToggleCollapse,
 }: RoadmapViewProps) {
   const [activeTrack, setActiveTrack] = useState<Track>('shared');
@@ -257,9 +263,12 @@ export function RoadmapView({
         status={selectedNode ? statuses[selectedNode.id] ?? 'not_started' : 'not_started'}
         note={selectedNode ? notes[selectedNode.id] ?? '' : ''}
         completedTaskIndices={selectedNode ? completedTasks[selectedNode.id] ?? [] : []}
+        completedProjectIndices={selectedNode ? completedProjects[selectedNode.id] ?? [] : []}
+        portfolioProjects={portfolioProjects}
         onStatusChange={onStatusChange}
         onNoteChange={onNoteChange}
         onToggleTask={onToggleTask}
+        onToggleProject={onToggleProject}
         onClose={() => onSelectNode(null)}
       />
     </div>

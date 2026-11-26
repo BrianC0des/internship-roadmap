@@ -153,6 +153,28 @@ export function useRoadmapState() {
     });
   }, []);
 
+  const toggleNodeProject = useCallback((nodeId: string, projectIndex: number) => {
+    setState((prev) => {
+      const current = prev.completedProjects?.[nodeId] ?? [];
+      const exists = current.includes(projectIndex);
+      const nextProjects = exists
+        ? current.filter((i) => i !== projectIndex)
+        : [...current, projectIndex];
+
+      const currentStatus = prev.statuses[nodeId] ?? 'not_started';
+      const nextStatuses =
+        !exists && currentStatus === 'not_started'
+          ? { ...prev.statuses, [nodeId]: 'learning' as NodeStatus }
+          : prev.statuses;
+
+      return {
+        ...prev,
+        statuses: nextStatuses,
+        completedProjects: { ...(prev.completedProjects ?? {}), [nodeId]: nextProjects },
+      };
+    });
+  }, []);
+
   const toggleCollapse = useCallback((nodeId: string) => {
     setState((prev) => {
       const exists = prev.collapsedNodeIds.includes(nodeId);
@@ -232,6 +254,7 @@ export function useRoadmapState() {
     setNodeStatus,
     setNodeNote,
     toggleNodeTask,
+    toggleNodeProject,
     toggleCollapse,
     toggleDarkMode,
     updateSettings,

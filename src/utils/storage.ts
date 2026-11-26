@@ -5,8 +5,8 @@ import { AppSettings, NodeStatus, PersistedState, ProjectItem, ScheduleUpdateIte
 const STORAGE_KEY = 'japan-internship-roadmap:v1';
 
 export const DEFAULT_SETTINGS: AppSettings = {
-  henngeTargetDate: '2027-01-15',
-  mercariTargetDate: '2027-02-01',
+  henngeTargetDate: '2028-09-01',
+  mercariTargetDate: '2028-10-01',
   darkMode: false,
 };
 
@@ -15,6 +15,7 @@ export function createDefaultState(): PersistedState {
     statuses: {},
     notes: {},
     completedTasks: {},
+    completedProjects: {},
     collapsedNodeIds: [],
     projects: INITIAL_PROJECTS,
     companyUpdates: INITIAL_COMPANY_UPDATES,
@@ -29,13 +30,15 @@ export function loadPersistedState(): PersistedState {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return createDefaultState();
     const parsed = JSON.parse(raw) as Partial<PersistedState>;
-    const projects = Array.isArray(parsed.projects)
+    const rawProjects = Array.isArray(parsed.projects)
       ? parsed.projects.filter((p) => !SEED_PLACEHOLDER_PROJECT_IDS.has(p.id))
-      : INITIAL_PROJECTS;
+      : [];
+    const projects = rawProjects.length > 0 ? rawProjects : INITIAL_PROJECTS;
     return {
       statuses: parsed.statuses ?? {},
       notes: parsed.notes ?? {},
       completedTasks: parsed.completedTasks ?? {},
+      completedProjects: parsed.completedProjects ?? {},
       collapsedNodeIds: Array.isArray(parsed.collapsedNodeIds)
         ? parsed.collapsedNodeIds
         : [],
@@ -111,6 +114,15 @@ export function parseImportedState(jsonText: string): PersistedState {
     }
   }
 
+  const completedProjects: Record<string, number[]> = {};
+  if (parsed.completedProjects && typeof parsed.completedProjects === 'object') {
+    for (const [k, v] of Object.entries(parsed.completedProjects)) {
+      if (Array.isArray(v)) {
+        completedProjects[k] = v.filter((i): i is number => typeof i === 'number');
+      }
+    }
+  }
+
   const projects: ProjectItem[] = Array.isArray(parsed.projects)
     ? parsed.projects
     : INITIAL_PROJECTS;
@@ -123,6 +135,7 @@ export function parseImportedState(jsonText: string): PersistedState {
     statuses,
     notes,
     completedTasks,
+    completedProjects,
     collapsedNodeIds: Array.isArray(parsed.collapsedNodeIds)
       ? parsed.collapsedNodeIds.filter((id): id is string => typeof id === 'string')
       : [],
